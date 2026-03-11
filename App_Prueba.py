@@ -159,3 +159,27 @@ with tab_curso:
 
     with col_imagen:
         st.image("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=60", use_container_width=True)
+
+    # -------------------------------------------------------------------
+    # SECCIÓN DE DESCARGA DEL PDF (Regalo de la Masterclass)
+    # -------------------------------------------------------------------
+    st.divider()
+    st.subheader("🎁 Tu Regalo: Cheat Sheet de Streamlit")
+    st.write("Descarga el resumen en PDF con todos los comandos que vimos hoy para que lo tengas siempre a la mano.")
+
+    # Usamos un bloque try-except para que la app no se rompa si olvidas subir el PDF
+    try:
+        # Abrimos el archivo PDF en modo lectura binaria ("rb")
+        with open("Cheat_Sheet_Streamlit.pdf", "rb") as pdf_file:
+            PDFbyte = pdf_file.read()
+
+        # Botón nativo de Streamlit para descargar archivos
+        st.download_button(
+            label="📄 Descargar Cheat Sheet en PDF",
+            data=PDFbyte,
+            file_name="Cheat_Sheet_Streamlit.pdf",
+            mime="application/octet-stream", # Le dice al navegador que es un archivo descargable
+            type="primary" # Pone el botón en color rojo/destacado
+        )
+    except FileNotFoundError:
+        st.warning("⚠️ El archivo PDF aún no ha sido subido al repositorio. Asegúrate de llamarlo 'Cheat_Sheet_Streamlit.pdf'.")
